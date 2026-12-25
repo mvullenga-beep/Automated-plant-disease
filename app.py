@@ -11,7 +11,8 @@ st.set_page_config(page_title="PlantVillage Leaf Classifier", page_icon="🌿", 
 
 MODEL_PATH = Path("best_plant_model.pt")
 LABELS_PATH = Path("class_names.json")
-MODEL_URL = "https://github.com/<your-username>/<your-repo>/releases/download/v1.0/best_plant_model.pt"
+MODEL_URL = MODEL_URL = "https://github.com/mvullenga-beep/Automated-plant-disease/releases/download/v1.0/best_plant_model.pt"
+
 CONF_THRESHOLD = 0.60
 
 MEAN = [0.485, 0.456, 0.406]
