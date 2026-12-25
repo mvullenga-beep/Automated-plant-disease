@@ -5,6 +5,7 @@ Machine-learning project for classifying plant leaf diseases from RGB images usi
 Live app: https://automated-plant-disease-sqzfhv7yvvmjjcclgh7khr.streamlit.app/
 Model release (`v1.0`): https://github.com/mvullenga-beep/Automated-plant-disease/releases/tag/v1.0
 Author: Vullenga manik
+walkthrough:
 
 ## Why this matters
 Manual crop scouting is slow and inconsistent across large fields or small farms. Automated leaf classification helps flag potential diseases early so growers can inspect affected plants sooner and reduce yield loss.
