@@ -77,3 +77,24 @@ if uploaded is not None:
         score = float(prob.item())
         st.write(f"**{class_names[idx.item()]}** — {score:.2%}")
         st.progress(min(max(score, 0.0), 1.0))
+def ensure_model_file():
+    if MODEL_PATH.exists():
+        return
+    tmp_path = MODEL_PATH.with_suffix(".pt.part")
+    headers = {"User-Agent": "streamlit-plantvillage-app"}
+    try:
+        with requests.get(MODEL_URL, headers=headers, stream=True, timeout=180) as r:
+            r.raise_for_status()
+            with open(tmp_path, "wb") as f:
+                for chunk in r.iter_content(chunk_size=1024 * 1024):
+                    if chunk:
+                        f.write(chunk)
+        tmp_path.replace(MODEL_PATH)
+    except requests.HTTPError as exc:
+        if tmp_path.exists():
+            tmp_path.unlink()
+        raise RuntimeError(
+            f"Failed to download model from {MODEL_URL} "
+            f"(status={exc.response.status_code if exc.response is not None else 'unknown'}). "
+            "Check the exact asset filename under Releases -> v1.0 -> Assets."
+        ) from exc
